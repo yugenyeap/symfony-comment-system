@@ -1,0 +1,26 @@
+{{ form_start(form) }}
+
+{# Uncomment to show server side validation #}
+{# {{ form_start(form, { attr: { novalidate: 'novalidate' } }) }} #}
+
+	<div class="row"> <div class="col-md-6 mb-3">
+		{{ form_row(form.name) }}
+	</div>
+	<div class="col-md-6 mb-3">
+		{{ form_row(form.email) }}
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-md">
+		{{ form_row(form.comment) }}
+	</div>
+</div>
+
+{{ form_row(form.submit, {
+    attr: { class: 'btn btn-primary btn-lg btn-block' }
+}) }}
+
+{{ form_end(form) }}
+
+<hr class="mb-4">

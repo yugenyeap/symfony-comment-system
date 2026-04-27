@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block header_content %}
+	<h1 class="mb-3">
+		{% block title %}Viewing comment by
+			{{ comment.name }}
+		{% endblock title %}
+	</h1>
+
+	<a href="{{ path('homepage') }}" class="btn btn-primary">Return to homepage</a>
+{% endblock header_content %}
+
+{% block body_content %}
+
+	<div class="row">
+		<div class="col-md-12">
+			{{ include('comment/_comment.html.twig', { 
+                    comment: comment, 
+                    showViewLink: false 
+                }) }}
+			<hr/>
+
+			<div class="ml-4">
+				{% set replyCount = replies.getTotalItemCount %}
+
+				{% if replyCount > 0 %}
+					<h4 class="mb-3">
+						{{ replyCount }}
+						{{ replyCount == 1 ? 'Reply' : 'Replies' }}
+					</h4>
+
+					{% for reply in replies %}
+						{{ include('comment/_comment.html.twig', { 
+                            comment: reply, 
+                            showViewLink: false 
+                        }) }}
+					{% endfor %}
+
+					{{ knp_pagination_render(replies) }}
+
+					<hr/>
+				{% endif %}
+
+				<h4 class="mb-3">
+					Reply to {{ comment.name }}
+				</h4>
+
+				{{ include('comment/_comment_form.html.twig', { form: form }) }}
+
+			</div>
+		</div>
+	</div>
+{% endblock body_content %}

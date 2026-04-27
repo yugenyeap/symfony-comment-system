@@ -1,0 +1,40 @@
+<div class="card mb-3">
+	<div class="card-header">
+		<div class="row">
+			<div class="col-8">
+				{{ comment.name }}
+			</div>
+
+			{% if showViewLink is defined and showViewLink %}
+				<div class="text-right col-4">
+					<a href="{{ path('comment_view', {'id': comment.id}) }}">
+						View comment
+					</a>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+
+	<div class="card-body">
+		<blockquote class="blockquote mb-0">
+
+			<p>{{ comment.comment }}</p>
+
+			<footer class="blockquote-footer mb-3">
+				{{ comment.createdAt|date('jS F Y, h:ia') }}
+
+				{% if showViewLink is defined and showViewLink %}
+					|
+					<a href="{{ path('comment_view', {'id': comment.id}) }}">
+						{% set replyCount = comment.replies|length %}
+
+						{{ replyCount }}
+						{% if replyCount == 1 %}Reply{% else %}Replies
+						{% endif %}
+					</a>
+				{% endif %}
+			</footer>
+
+		</blockquote>
+	</div>
+</div>

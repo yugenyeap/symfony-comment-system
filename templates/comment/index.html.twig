@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block body_content %}
+	<div class="row">
+		<div class="col-md-12">
+			<h4 class="mb-3">Recent Comments</h4>
+
+			{% for comment in comments %}
+				{{ include('comment/_comment.html.twig', { 
+                    comment: comment, 
+                    showViewLink: true 
+                }) }}
+			{% endfor %}
+
+			{{ knp_pagination_render(comments) }}
+
+			<hr/>
+
+			<h4 class="mb-3">Add a comment</h4>
+
+			{{ include('comment/_comment_form.html.twig', { form: form }) }}
+
+		</div>
+	</div>
+{% endblock body_content %}
