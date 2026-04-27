@@ -1,3 +1,7 @@
+# Symfony Comment System
+
+A simple Symfony-based web application that allows users to create comments and replies.
+
 # Local development
 
 * ddev start
