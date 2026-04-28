@@ -6,6 +6,7 @@ A simple Symfony-based web application that allows users to create comments and 
 
 * ddev start
 * ddev composer install
+* ddev exec php bin/console doctrine:migrations:migrate
 * ddev launch
 
 # Other
